@@ -638,7 +638,8 @@ private fun PdfViewer(model: AppViewModel, book: Book) {
             Modifier
                 .fillMaxSize()
                 .nestedScroll(pullOut)
-                .pointerInput(Unit) {
+                // Keyed because `zoom` is a new state per orientation; a stale handler would write to the old one.
+                .pointerInput(book, landscape) {
                     // Two-finger pinch only; single-finger drags still reach the scrollers.
                     awaitEachGesture {
                         awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
