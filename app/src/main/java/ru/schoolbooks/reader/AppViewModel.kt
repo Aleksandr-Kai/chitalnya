@@ -47,6 +47,14 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         prefs.edit().putBoolean(KEY_IMMERSIVE, value).apply()
     }
 
+    var autoRotate by mutableStateOf(prefs.getBoolean(KEY_ROTATE, true))
+        private set
+
+    fun chooseAutoRotate(value: Boolean) {
+        autoRotate = value
+        prefs.edit().putBoolean(KEY_ROTATE, value).apply()
+    }
+
     /** Entries are "documentUri<TAB>pageIndex<TAB>label". */
     var bookmarks by mutableStateOf(prefs.getStringSet(KEY_BOOKMARKS, emptySet())!!.toSet())
         private set
@@ -210,6 +218,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         const val KEY_DIM_LEVEL = "dim_level"
         const val KEY_BOOKMARKS = "bookmarks"
         const val KEY_IMMERSIVE = "immersive"
+        const val KEY_ROTATE = "auto_rotate"
         const val KEY_LAST_BOOK = "last_book"
         const val PAGE_PREFIX = "page:"
         const val ZOOM_PREFIX = "zoom:"

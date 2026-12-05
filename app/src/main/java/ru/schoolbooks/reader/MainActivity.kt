@@ -1,7 +1,9 @@
 package ru.schoolbooks.reader
 
 import android.graphics.Color
+import android.content.pm.ActivityInfo
 import android.os.Bundle
+import androidx.compose.runtime.Composable
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -31,7 +33,12 @@ class MainActivity : ComponentActivity() {
                 onDispose { }
             }
             LaunchedEffect(model.immersive) { applyImmersive() }
-            App(model)
+            // Interface rotation is done in SoftRotation; the system window is only pinned when it is off.
+            LaunchedEffect(model.autoRotate) {
+                requestedOrientation = if (model.autoRotate) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+                else ActivityInfo.SCREEN_ORIENTATION_LOCKED
+            }
+            SoftRotation(model.autoRotate) { App(model) }
         }
     }
 

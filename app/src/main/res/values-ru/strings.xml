@@ -68,4 +68,5 @@
         <item quantity="many">%d учебников</item>
         <item quantity="other">%d учебника</item>
     </plurals>
+    <string name="auto_rotate">Автоповорот экрана</string>
 </resources>

@@ -66,4 +66,5 @@
         <item quantity="one">%d book</item>
         <item quantity="other">%d books</item>
     </plurals>
+    <string name="auto_rotate">Auto-rotate screen</string>
 </resources>

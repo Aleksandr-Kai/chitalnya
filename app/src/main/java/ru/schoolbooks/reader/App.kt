@@ -104,7 +104,7 @@ private class LocalizedContext(base: android.content.Context, private val locali
     override fun getResources() = localized
 }
 
-private fun android.content.Context.findActivity(): android.app.Activity? {
+internal fun android.content.Context.findActivity(): android.app.Activity? {
     var c = this
     while (c is android.content.ContextWrapper) {
         if (c is android.app.Activity) return c
@@ -511,6 +511,13 @@ private fun SettingsScreen(model: AppViewModel, onClose: () -> Unit) {
                 ) {
                     androidx.compose.material3.Switch(checked = model.immersive, onCheckedChange = model::chooseImmersive)
                     Text(stringResource(R.string.hide_bars), fontSize = 18.sp, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                }
+                Row(
+                    Modifier.fillMaxWidth().clickable { model.chooseAutoRotate(!model.autoRotate) },
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    androidx.compose.material3.Switch(checked = model.autoRotate, onCheckedChange = model::chooseAutoRotate)
+                    Text(stringResource(R.string.auto_rotate), fontSize = 18.sp, modifier = Modifier.padding(start = 12.dp).weight(1f))
                 }
                 Row(
                     Modifier.fillMaxWidth().clickable { model.chooseThumbStrip(!model.thumbStrip) },
