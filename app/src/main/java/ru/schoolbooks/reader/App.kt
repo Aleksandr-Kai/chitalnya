@@ -174,6 +174,9 @@ private fun AppContent(model: AppViewModel) {
 
         ModalNavigationDrawer(
             drawerState = drawer,
+            // Opened only by the menu button, never by a swipe from the screen edge;
+            // once open, tapping outside or swiping it away still closes it.
+            gesturesEnabled = drawer.isOpen,
             drawerContent = {
                 ModalDrawerSheet(
                     Modifier.width(380.dp),
@@ -465,11 +468,18 @@ private fun SettingsScreen(model: AppViewModel, onClose: () -> Unit) {
     }
     BackHandler(enabled = model.rootUri != null, onBack = onClose)
     Surface(Modifier.fillMaxSize(), color = androidx.compose.ui.graphics.Color.Transparent) {
-        Column(
-            Modifier.safeDrawingPadding().verticalScroll(rememberScrollState()).padding(horizontal = 32.dp, vertical = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
-        ) {
-            Text(stringResource(R.string.settings), fontSize = 28.sp, fontWeight = FontWeight.Bold)
+        Column(Modifier.safeDrawingPadding().padding(horizontal = 32.dp, vertical = 32.dp)) {
+            // The title row stays put; only the sections below it scroll.
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.settings), fontSize = 28.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                if (model.rootUri != null) {
+                    Button(onClick = onClose) { Text(stringResource(R.string.done), fontSize = 18.sp) }
+                }
+            }
+            Column(
+                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
+            ) {
 
             SettingsSection(stringResource(R.string.settings_folder)) {
                 Text(
@@ -534,14 +544,12 @@ private fun SettingsScreen(model: AppViewModel, onClose: () -> Unit) {
             }
             if (showUpdate) UpdateDialog(onDismiss = { showUpdate = false })
 
-            if (model.rootUri != null) {
-                Button(onClick = onClose) { Text(stringResource(R.string.done), fontSize = 18.sp) }
-            }
             Text(
                 stringResource(R.string.settings_hint),
                 fontSize = 14.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            }
         }
     }
 }
