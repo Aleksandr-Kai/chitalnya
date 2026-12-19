@@ -60,6 +60,9 @@
     <string name="open_download">Open download page</string>
     <string name="support_title">Support the author</string>
     <string name="support_text">The app is free. If it is useful to you, you can support its development: write to me on Telegram and I will send the details.</string>
+    <string name="about_button">About</string>
+    <string name="feedback_title">Feedback</string>
+    <string name="feedback_text">Found a mistake or have a wish? Write to me on Telegram: all suggestions are welcome.</string>
     <string name="write_telegram">Write on Telegram</string>
     <string name="link_failed">No app on this device can open links. The address is shown in the window.</string>
     <plurals name="books">

@@ -360,21 +360,23 @@ private fun UpdateDialog(onDismiss: () -> Unit) {
     }
     AppDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.update_title)) },
+        title = { Text(stringResource(if (BuildConfig.PLAY) R.string.about_button else R.string.update_title)) },
         text = {
             Column(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 Text(stringResource(R.string.version_line, appVersion()), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(stringResource(R.string.update_text), fontSize = 16.sp)
-                Button(onClick = { open(DOWNLOAD_URL) }) { Text(stringResource(R.string.open_download), fontSize = 16.sp) }
-                androidx.compose.foundation.text.selection.SelectionContainer {
-                    Text(DOWNLOAD_URL.removePrefix("https://"), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
+                if (!BuildConfig.PLAY) {
+                    Text(stringResource(R.string.update_text), fontSize = 16.sp)
+                    Button(onClick = { open(DOWNLOAD_URL) }) { Text(stringResource(R.string.open_download), fontSize = 16.sp) }
+                    androidx.compose.foundation.text.selection.SelectionContainer {
+                        Text(DOWNLOAD_URL.removePrefix("https://"), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
+                    }
+                    HorizontalDivider()
                 }
-                HorizontalDivider()
-                Text(stringResource(R.string.support_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
-                Text(stringResource(R.string.support_text), fontSize = 16.sp)
+                Text(stringResource(if (BuildConfig.PLAY) R.string.feedback_title else R.string.support_title), fontSize = 18.sp, fontWeight = FontWeight.SemiBold)
+                Text(stringResource(if (BuildConfig.PLAY) R.string.feedback_text else R.string.support_text), fontSize = 16.sp)
                 OutlinedButton(onClick = { open(TELEGRAM_URL) }) { Text(stringResource(R.string.write_telegram), fontSize = 16.sp) }
                 androidx.compose.foundation.text.selection.SelectionContainer {
                     Text(TELEGRAM_URL.removePrefix("https://"), fontSize = 14.sp, color = MaterialTheme.colorScheme.primary)
@@ -551,7 +553,7 @@ private fun SettingsScreen(model: AppViewModel, onClose: () -> Unit) {
             SettingsSection(stringResource(R.string.section_about)) {
                 Text(stringResource(R.string.version_line, appVersion()), fontSize = 18.sp)
                 OutlinedButton(onClick = { showUpdate = true }) {
-                    Text(stringResource(R.string.check_update), fontSize = 18.sp)
+                    Text(stringResource(if (BuildConfig.PLAY) R.string.about_button else R.string.check_update), fontSize = 18.sp)
                 }
             }
             if (showUpdate) UpdateDialog(onDismiss = { showUpdate = false })

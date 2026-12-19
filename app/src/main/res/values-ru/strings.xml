@@ -60,6 +60,9 @@
     <string name="open_download">Открыть страницу загрузки</string>
     <string name="support_title">Поддержать автора</string>
     <string name="support_text">Приложение бесплатное. Если оно вам полезно, можно поддержать разработку: напишите мне в Telegram, и я пришлю реквизиты.</string>
+    <string name="about_button">О приложении</string>
+    <string name="feedback_title">Обратная связь</string>
+    <string name="feedback_text">Нашли ошибку или есть пожелание? Напишите мне в Telegram: открыт к любым предложениям.</string>
     <string name="write_telegram">Написать в Telegram</string>
     <string name="link_failed">На этом устройстве нет приложения для открытия ссылок. Адрес указан в окне.</string>
     <plurals name="books">

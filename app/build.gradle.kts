@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -14,11 +16,30 @@ android {
         targetSdk = 36
         versionCode = 7
         versionName = "1.2.4"
+        // -Pplay=true builds the Google Play edition: no links to downloading APKs, no donation requests.
+        buildConfigField("boolean", "PLAY", (project.findProperty("play") == "true").toString())
+    }
+
+    // The upload key lives outside the repository (see store/README.md).
+    val keyProps = Properties().apply {
+        val f = File(System.getProperty("user.home"), ".android/chitalnya-upload.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keyProps.containsKey("storeFile")) {
+            create("upload") {
+                storeFile = File(keyProps.getProperty("storeFile"))
+                storePassword = keyProps.getProperty("storePassword")
+                keyAlias = keyProps.getProperty("keyAlias")
+                keyPassword = keyProps.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfigs.findByName("upload")?.let { signingConfig = it }
         }
     }
     compileOptions {
@@ -30,6 +51,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
