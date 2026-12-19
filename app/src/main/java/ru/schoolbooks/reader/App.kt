@@ -125,7 +125,7 @@ fun App(model: AppViewModel) {
             LocalizedContext(base, base.createConfigurationContext(config).resources)
         }
     }
-    androidx.compose.runtime.CompositionLocalProvider(LocalContext provides context) { AppContent(model) }
+    androidx.compose.runtime.CompositionLocalProvider(LocalContext provides context) { AppContent(model); RotationHint(model) }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -203,7 +203,8 @@ private fun AppContent(model: AppViewModel) {
                             }
                         },
                         title = {
-                            Text(
+                            // On a phone the buttons take the whole bar; a squeezed title would show as a stray dot.
+                            if (LocalConfiguration.current.screenWidthDp >= 600) Text(
                                 model.current?.name ?: stringResource(R.string.app_name),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -214,7 +215,11 @@ private fun AppContent(model: AppViewModel) {
                                 SciTextButton(onClick = model::close) { Text(stringResource(R.string.home), fontSize = 16.sp) }
                             }
                             if (model.current == null && model.bookmarks.isNotEmpty()) {
-                                SciTextButton(onClick = { showAllBookmarks = true }) { Text(stringResource(R.string.bookmarks_star), fontSize = 16.sp) }
+                                SciTextButton(onClick = { showAllBookmarks = true }) {
+                                    // A phone has no room for the word next to the other buttons: keep just the star.
+                                    if (LocalConfiguration.current.screenWidthDp < 600) Text("★", fontSize = 22.sp)
+                                    else Text(stringResource(R.string.bookmarks_star), fontSize = 16.sp)
+                                }
                             }
                             SciTextButton(onClick = { showSettings = true }) {
                                 Text(stringResource(R.string.settings), fontSize = 16.sp)
@@ -739,31 +744,53 @@ private fun PdfViewer(model: AppViewModel, book: Book) {
         }
         val marks = model.bookmarksOf(book)
         val marked = marks.any { it.page == currentPage }
-        Row(
-            Modifier.align(Alignment.BottomStart).padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
+        val compact = LocalConfiguration.current.screenWidthDp < 600
+        val dimButton: @Composable () -> Unit = { Button(onClick = { showDim = true }) { Text("◐", fontSize = 20.sp) } }
+        val fitButton: @Composable () -> Unit = {
             // 1.0 is the default: the page fills the screen width.
             if (kotlin.math.abs(zoom - 1f) > 0.01f) {
-                Button(onClick = { zoom = 1f }) {
-                    Text(stringResource(R.string.fit_width), fontSize = 16.sp)
-                }
+                Button(onClick = { zoom = 1f }) { Text(stringResource(R.string.fit_width), fontSize = 16.sp) }
             }
-            Button(onClick = { showDim = true }) { Text("◐", fontSize = 20.sp) }
         }
-        Row(
-            Modifier.align(Alignment.BottomEnd).padding(16.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        val markButton: @Composable () -> Unit = {
             Button(onClick = {
                 if (marked) model.removeBookmark(book, currentPage) else labelPage = currentPage
             }) { Text(if (marked) stringResource(R.string.remove_bookmark) else stringResource(R.string.add_bookmark), fontSize = 16.sp) }
+        }
+        val marksButton: @Composable () -> Unit = {
             Button(onClick = { showBookmarks = true }) {
                 Text(stringResource(R.string.bookmarks) + if (marks.isEmpty()) "" else " (${marks.size})", fontSize = 16.sp)
             }
+        }
+        val pageButton: @Composable () -> Unit = {
             Button(onClick = { showJump = true }) {
                 Text("${currentPage + 1} / ${d.pageCount}", fontSize = 16.sp)
+            }
+        }
+        if (compact) {
+            // Narrow screen: two rows so that nothing is squeezed out or hidden behind another button.
+            Column(
+                Modifier.align(Alignment.BottomCenter).padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    markButton(); marksButton()
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    dimButton(); fitButton(); pageButton()
+                }
+            }
+        } else {
+            Row(Modifier.align(Alignment.BottomStart).padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                fitButton(); dimButton()
+            }
+            Row(
+                Modifier.align(Alignment.BottomEnd).padding(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                markButton(); marksButton(); pageButton()
             }
         }
     }

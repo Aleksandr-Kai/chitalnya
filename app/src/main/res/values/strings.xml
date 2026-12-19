@@ -67,4 +67,5 @@
         <item quantity="other">%d books</item>
     </plurals>
     <string name="auto_rotate">Auto-rotate screen</string>
+    <string name="system_rotation_off">The system does not let apps change screen orientation while its own auto-rotate is switched off. Turn it on in the quick settings, or switch off auto-rotate in the app so this message stops appearing.</string>
 </resources>
