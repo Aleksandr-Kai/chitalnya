@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CutCornerShape
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
@@ -44,18 +45,21 @@ fun AppDialog(
     confirmButton: @Composable () -> Unit,
     dismissButton: (@Composable () -> Unit)? = null,
 ) {
+    // A dialog window sets up its own LocalContext, which would drop the language chosen in settings.
+    val appContext = LocalContext.current
     if (!LocalSciFi.current) {
         AlertDialog(
             onDismissRequest = onDismissRequest,
-            title = title,
-            text = text,
-            confirmButton = confirmButton,
-            dismissButton = dismissButton,
+            title = { CompositionLocalProvider(LocalContext provides appContext) { title() } },
+            text = { CompositionLocalProvider(LocalContext provides appContext) { text() } },
+            confirmButton = { CompositionLocalProvider(LocalContext provides appContext) { confirmButton() } },
+            dismissButton = dismissButton?.let { d -> { CompositionLocalProvider(LocalContext provides appContext) { d() } } },
         )
         return
     }
     Dialog(onDismissRequest) {
         CompositionLocalProvider(
+            LocalContext provides appContext,
             LocalDialogScope provides true,
             LocalTextStyle provides LocalTextStyle.current.copy(fontFamily = FontFamily.Monospace),
         ) {

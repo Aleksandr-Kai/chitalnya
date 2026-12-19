@@ -3,6 +3,21 @@
   <url>
     <loc>https://aleksandr-kai.github.io/chitalnya/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://aleksandr-kai.github.io/chitalnya/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/chitalnya/?lang=en"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/chitalnya/en/"/>
+  </url>
+  <url>
+    <loc>https://aleksandr-kai.github.io/chitalnya/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aleksandr-kai.github.io/chitalnya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/chitalnya/en/"/>
+  </url>
+  <url>
+    <loc>https://aleksandr-kai.github.io/chitalnya/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aleksandr-kai.github.io/chitalnya/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/chitalnya/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://aleksandr-kai.github.io/chitalnya/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aleksandr-kai.github.io/chitalnya/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aleksandr-kai.github.io/chitalnya/en/privacy.html"/>
   </url>
 </urlset>
