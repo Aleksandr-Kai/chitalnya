@@ -88,6 +88,23 @@ h1 .sub{display:block;font-size:clamp(1rem,2.6vw,1.4rem);font-weight:normal;colo
 #lb.on{display:flex}#lb img{max-width:96vw;max-height:92vh;border-radius:8px;box-shadow:0 0 40px rgba(0,0,0,.6)}
 #lb button{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);color:#fff;border:0;font-size:2.2rem;width:52px;height:80px;cursor:pointer;border-radius:8px}
 #lb .pv{left:8px}#lb .nx{right:8px}#lb .cl{top:12px;right:12px;transform:none;height:48px;width:48px;font-size:1.6rem}
+/* readability scale: body 18px, lead 1.25rem, text 1.05rem, never below 1rem */
+body{font-size:18px;line-height:1.65}
+h2{font-size:2rem;margin-bottom:28px}
+h1 .sub{font-size:clamp(1.2rem,3vw,1.6rem);color:var(--ink);margin:12px 0 4px}
+.hero p{font-size:1.1rem;line-height:1.65;max-width:680px;margin:0 auto 18px}
+.hero p.lead{font-size:1.4rem;color:var(--ink);margin-top:8px}
+.lead{max-width:720px;margin:0 auto 18px;font-size:1.25rem;color:var(--ink);text-align:center}
+.lead.soft{color:var(--muted);font-size:1.1rem;margin-bottom:32px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{font-size:1.05rem;line-height:1.6}
+.cap,.shots figcaption{font-size:1rem}
+.faq summary{font-size:1.1rem}.faq p{font-size:1.05rem}
+ol.steps{font-size:1.05rem}
+.lic p{font-size:1.05rem}
+footer{font-size:1rem}
+.lead,.hero p,h1 .sub,h2{text-wrap:balance}
+.hero p.lead{max-width:760px}
 </style>
 </head>
 <body>
@@ -100,12 +117,12 @@ h1 .sub{display:block;font-size:clamp(1rem,2.6vw,1.4rem);font-weight:normal;colo
 <img alt="Chitalnya icon: bookcase with a flower" height="140" src="../icon.png" width="140"/>
 <h1>Chitalnya <span class="sub">PDF textbook reader for tablets</span></h1>
 
-<p>A simple PDF textbook reader for tablets. Nothing you don't need.</p>
+<p class="lead">A simple PDF textbook reader for tablets. Nothing you don't need.</p>
 <p>Chitalnya is a reader for PDF textbooks that has only what a student needs at school and at home. No endless settings, no ads, no sign-up.</p>
 <a class="btn" href="https://github.com/Aleksandr-Kai/chitalnya/releases/latest/download/Chitalnya.apk">Download APK</a>
 <a class="btn alt" href="#install">How to install</a>
 </header>
-<section id="why"><h2>Why Chitalnya</h2><p class="cap" style="max-width:700px;margin:0 auto 16px">Pick your textbooks folder once, and your books appear on screen exactly as they sit in your folders: grades, subjects, any nested folders. Open a book, read, close it. Tomorrow it opens on the same page.</p><p class="cap" style="max-width:700px;margin:0 auto 24px">Most readers try to do everything: formats, sync, clouds, annotations, book stores. For school textbooks that is too much: kids get lost in menus and parents have to dig through settings. Chitalnya keeps only the essentials, so it is easy from the very first launch.</p><div class="grid"><div class="card"><h3>Made for tablets</h3><p>Chitalnya is designed for large screens, where a textbook page reads like a paper book. Phones are a poor fit for textbooks, so the app is built for tablets.</p></div><div class="card"><h3>Privacy</h3><p>The app only reads the folder you choose. Your files are never sent anywhere: Chitalnya has no internet access, no ads and no accounts.</p></div><div class="card"><h3>We listen</h3><p>Chitalnya is made by a single developer who reads every suggestion. Missing a feature, found a bug or an awkward spot? Message me on Telegram: <a href="https://t.me/aleksandr_kai">t.me/aleksandr_kai</a>. We will add what really helps with textbooks.</p></div></div></section><section id="features"><h2>What you get</h2><div class="grid"><div class="card"><h3>Library from a folder</h3><p>Your folder structure is kept in the side menu and on the home screen.</p></div><div class="card"><h3>Covers</h3><p>Every book is a card showing its first page.</p></div><div class="card"><h3>Remembers where you stopped</h3><p>A book opens on the page you left.</p></div><div class="card"><h3>Labelled bookmarks</h3><p>Any number per book, plus a library-wide list.</p></div><div class="card"><h3>Easy navigation</h3><p>Side menu with folders, jump to a page by number, a strip of page thumbnails.</p></div><div class="card"><h3>Zoom</h3><p>Pinch or the fit-width button; zoom is remembered per book, separately for portrait and landscape.</p></div><div class="card"><h3>Dim white</h3><p>A soft filter so white pages do not glare in the evening.</p></div><div class="card"><h3>Screen stays on</h3><p>While you read; system bars can be hidden.</p></div><div class="card"><h3>Themes</h3><p>Library, Light, Dark and Sci-fi.</p></div><div class="card"><h3>Two languages</h3><p>Russian and English interface.</p></div></div></section>
+<section id="why"><h2>Why Chitalnya</h2><p class="lead">Pick your textbooks folder once, and your books appear on screen exactly as they sit in your folders: grades, subjects, any nested folders. Open a book, read, close it. Tomorrow it opens on the same page.</p><p class="lead soft" style="margin-bottom:12px">Most readers try to do everything: formats, sync, clouds, annotations, book stores.</p><p class="lead soft">For school textbooks that is too much: kids get lost in menus and parents have to dig through settings. Chitalnya keeps only the essentials, so it is easy from the very first launch.</p><div class="grid"><div class="card"><h3>Made for tablets</h3><p>Chitalnya is designed for large screens, where a textbook page reads like a paper book. Phones are a poor fit for textbooks, so the app is built for tablets.</p></div><div class="card"><h3>Privacy</h3><p>The app only reads the folder you choose. Your files are never sent anywhere: Chitalnya has no internet access, no ads and no accounts.</p></div><div class="card"><h3>We listen</h3><p>Chitalnya is made by a single developer who reads every suggestion. Missing a feature, found a bug or an awkward spot? Message me on Telegram: <a href="https://t.me/aleksandr_kai">t.me/aleksandr_kai</a>. We will add what really helps with textbooks.</p></div></div></section><section id="features"><h2>What you get</h2><div class="grid"><div class="card"><h3>Library from a folder</h3><p>Your folder structure is kept in the side menu and on the home screen.</p></div><div class="card"><h3>Covers</h3><p>Every book is a card showing its first page.</p></div><div class="card"><h3>Remembers where you stopped</h3><p>A book opens on the page you left.</p></div><div class="card"><h3>Labelled bookmarks</h3><p>Any number per book, plus a library-wide list.</p></div><div class="card"><h3>Easy navigation</h3><p>Side menu with folders, jump to a page by number, a strip of page thumbnails.</p></div><div class="card"><h3>Zoom</h3><p>Pinch or the fit-width button; zoom is remembered per book, separately for portrait and landscape.</p></div><div class="card"><h3>Dim white</h3><p>A soft filter so white pages do not glare in the evening.</p></div><div class="card"><h3>Screen stays on</h3><p>While you read; system bars can be hidden.</p></div><div class="card"><h3>Themes</h3><p>Library, Light, Dark and Sci-fi.</p></div><div class="card"><h3>Two languages</h3><p>Russian and English interface.</p></div></div></section>
 <section>
 <h2>Screenshots</h2>
 <div class="shots">
